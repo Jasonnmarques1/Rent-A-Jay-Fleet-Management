@@ -1,0 +1,208 @@
+/* style.css - RENT-A-JAY Dynamic Edition */
+@import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Roboto:wght@300;400;700&display=swap');
+
+:root {
+    --bg-dark: #0f172a;
+    --glass: rgba(15, 23, 42, 0.6); /* Mais escuro para contraste */
+    --glass-hover: rgba(15, 23, 42, 0.95);
+    --neon-blue: #00f3ff;
+    --neon-green: #00ff9d;
+    --neon-red: #ff0055;
+    --text-main: #e2e8f0;
+    --sidebar-width-collapsed: 80px;
+    --sidebar-width-expanded: 260px;
+}
+
+body {
+    margin: 0;
+    font-family: 'Roboto', sans-serif;
+    background-color: var(--bg-dark);
+    /* Fundo tecnológico sutil */
+    background-image: 
+        radial-gradient(circle at 15% 50%, rgba(0, 243, 255, 0.08), transparent 25%), 
+        radial-gradient(circle at 85% 30%, rgba(255, 0, 85, 0.05), transparent 25%);
+    color: var(--text-main);
+    overflow-x: hidden;
+}
+
+/* --- SIDEBAR DINÂMICA --- */
+.sidebar {
+    width: var(--sidebar-width-collapsed);
+    height: 100vh;
+    background: var(--glass);
+    backdrop-filter: blur(10px);
+    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    position: fixed;
+    top: 0;
+    left: 0;
+    padding: 20px 10px;
+    transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    z-index: 1000;
+    overflow: hidden;
+    white-space: nowrap; /* Impede que o texto quebre linha ao encolher */
+    box-shadow: 5px 0 15px rgba(0,0,0,0.3);
+}
+
+/* Quando o mouse passa por cima */
+.sidebar:hover {
+    width: var(--sidebar-width-expanded);
+    background: var(--glass-hover);
+    box-shadow: 10px 0 30px rgba(0,0,0,0.5);
+}
+
+/* Área do Logo */
+.logo-area {
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center; /* Centraliza o ícone quando fechado */
+    margin-bottom: 40px;
+    position: relative;
+}
+
+.logo-icon {
+    font-size: 28px;
+    color: var(--neon-blue);
+    min-width: 60px; /* Largura fixa para o ícone não mexer */
+    text-align: center;
+    transition: 0.3s;
+}
+
+.logo-text {
+    font-family: 'Orbitron', sans-serif;
+    font-size: 20px;
+    color: white;
+    opacity: 0; /* Invisível quando fechado */
+    transition: opacity 0.3s ease-in-out;
+    position: absolute;
+    left: 70px;
+}
+
+.sidebar:hover .logo-text {
+    opacity: 1; /* Visível quando aberto */
+}
+
+/* Links do Menu */
+.sidebar a {
+    display: flex;
+    align-items: center;
+    padding: 15px 10px;
+    color: #94a3b8;
+    text-decoration: none;
+    border-radius: 12px;
+    margin-bottom: 8px;
+    transition: all 0.3s;
+    position: relative;
+    overflow: hidden;
+}
+
+/* Ícones do Menu */
+.sidebar a i {
+    min-width: 40px; /* Espaço fixo para o ícone */
+    font-size: 20px;
+    text-align: center;
+    margin-right: 10px;
+    transition: 0.3s;
+}
+
+/* Texto dos Links */
+.sidebar a span {
+    opacity: 0;
+    transform: translateX(-10px);
+    transition: all 0.3s;
+    font-weight: 500;
+}
+
+.sidebar:hover a span {
+    opacity: 1;
+    transform: translateX(0);
+}
+
+/* Hover nos Links */
+.sidebar a:hover, .sidebar a.active {
+    background: linear-gradient(90deg, rgba(0, 243, 255, 0.1), transparent);
+    color: white;
+}
+
+.sidebar a:hover i, .sidebar a.active i {
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+/* Efeito de brilho lateral no link ativo */
+.sidebar a.active::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    width: 3px;
+    background: var(--neon-blue);
+    border-radius: 0 3px 3px 0;
+}
+
+/* --- CONTEÚDO PRINCIPAL --- */
+.content {
+    margin-left: var(--sidebar-width-collapsed); /* Começa recuado apenas 80px */
+    padding: 40px;
+    transition: margin-left 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    width: calc(100% - var(--sidebar-width-collapsed)); /* Ocupa o resto da tela */
+    box-sizing: border-box;
+}
+
+/* Quando a sidebar abre, o conteúdo pode ficar escurecido ou apenas comprimido.
+   Aqui optamos por manter o conteúdo fixo para ele não "dançar" demais,
+   mas se quiser que ele empurre, descomente a linha abaixo: */
+/* .sidebar:hover ~ .content { margin-left: var(--sidebar-width-expanded); } */
+
+
+/* --- RESTO DO DESIGN (CARDS, GRÁFICOS) --- */
+.card-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-bottom: 30px;
+}
+
+.card {
+    background: rgba(30, 41, 59, 0.4);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255,255,255,0.05);
+    border-radius: 16px;
+    padding: 25px;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(255,255,255,0.1);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.4);
+}
+
+h1 { font-family: 'Orbitron', sans-serif; letter-spacing: 1px; color: white; margin-bottom: 30px; }
+h3 { margin-top: 0; font-weight: 400; color: #cbd5e1; }
+
+/* Tabelas e Inputs (igual ao anterior) */
+table { width: 100%; border-collapse: separate; border-spacing: 0 5px; }
+th { text-align: left; color: #64748b; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; padding: 10px; }
+td { background: rgba(255,255,255,0.03); padding: 15px; border-top: 1px solid rgba(255,255,255,0.02); }
+td:first-child { border-radius: 8px 0 0 8px; }
+td:last-child { border-radius: 0 8px 8px 0; }
+tr:hover td { background: rgba(255,255,255,0.08); }
+
+input, select {
+    background: rgba(15, 23, 42, 0.8);
+    border: 1px solid #334155;
+    color: white;
+    padding: 10px 15px;
+    border-radius: 8px;
+    width: 100%;
+    box-sizing: border-box;
+}
+input:focus { border-color: var(--neon-blue); outline: none; }
+
+.btn { padding: 10px 20px; border-radius: 8px; border: none; cursor: pointer; font-weight: bold; transition: 0.3s; }
+.btn-save { background: var(--neon-green); color: #064e3b; }
+.btn-save:hover { box-shadow: 0 0 15px var(--neon-green); }
+.btn-edit { background: rgba(255,255,255,0.1); color: white; margin-right: 5px; text-decoration: none; display: inline-block; padding: 5px 10px; font-size: 12px; }
+.btn-delete { background: rgba(255, 0, 85, 0.2); color: var(--neon-red); text-decoration: none; display: inline-block; padding: 5px 10px; font-size: 12px; }
